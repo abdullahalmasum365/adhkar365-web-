@@ -60,7 +60,7 @@
 </div>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Adhkar 365 — Last updated: November 27, 2026</p>
+<p class="updated">Adhkar 365 — Last updated: December 4, 2026</p>
 
 <div class="highlight-box">
   <strong>Privacy First Commitment:</strong> <strong>Adhkar 365</strong> is designed with privacy at its core. 
@@ -71,7 +71,7 @@
 
 <p>
   This Privacy Policy describes how <strong>Adhkar 365</strong> ("the App", "we", "us", or "our"), 
-  developed and maintained by <strong>Abdullah Al Masum</strong>, collects, protects, and handles information.
+  developed and maintained by <strong>AAM365 SOFTWARE</strong>, collects, protects, and handles information.
 </p>
 
 <h2>1. Information We Collect and Why (Data Minimization)</h2>
@@ -85,7 +85,7 @@
   <li><strong>Local Processing:</strong> All mathematical prayer calculations occur <strong>locally on your device</strong>. Your coordinates are never uploaded to our servers, never stored remotely, and never sold or shared with any commercial parties.</li>
   <li><strong>Offline World City Database:</strong> The app bundles a pre-compiled offline database of over 34,000 cities worldwide (GeoNames cities15000, licensed CC-BY 4.0). You can select your city manually without granting GPS permission or requiring an internet connection.</li>
   <li><strong>Native Reverse Geocoding (Google Play Services):</strong> When you tap the auto-detect GPS location button, your device's native platform geocoder (Google Play Services on Android) is invoked locally to convert your coordinates into a city/country name for display. This lookup is handled by your operating system and subject to Google's privacy policy. Our app servers never receive or store these coordinates.</li>
-  <li><strong>Online Small Town Search Fallback (OpenStreetMap Nominatim):</strong> If you search for an uncommon small town not found in the bundled offline database, the app makes an HTTPS geocoding request to <code>nominatim.openstreetmap.org</code> (operated by the OpenStreetMap Foundation) to resolve the town name into geographic coordinates. In accordance with Nominatim's strict Usage Policy, requests transmit our verified contact User-Agent: <code>Adhkar365App/1.0 (https://abdullahalmasum365.github.io/adhkar365-web-/; aam365support@gmail.com)</code>. Only the user-typed search string is transmitted; your real-time GPS coordinates, user account, and device identifiers are NEVER transmitted to Nominatim. The OpenStreetMap Foundation Privacy Policy applies to these geocoding queries.</li>
+  <li><strong>Online Small Town Search Fallback (OpenStreetMap Nominatim):</strong> If you search for an uncommon small town not found in the bundled offline database, the app makes an HTTPS geocoding request to <code>nominatim.openstreetmap.org</code> (operated by the OpenStreetMap Foundation) to resolve the town name into geographic coordinates. In accordance with Nominatim's strict Usage Policy, requests transmit our verified contact User-Agent: <code>Adhkar365App/1.0 (https://aam365software.github.io/adhkar365-web/; aam365support@gmail.com)</code>. Only the user-typed search string is transmitted; your real-time GPS coordinates, user account, and device identifiers are NEVER transmitted to Nominatim. The OpenStreetMap Foundation Privacy Policy applies to these geocoding queries.</li>
 </ul>
 
 <h3>1.2 Local &amp; Push Notifications, Exact Alarms &amp; Battery Settings</h3>
@@ -101,19 +101,20 @@
   Signing in with Google is 100% optional. If you choose to sign in to sync your data across devices, we store:
 </p>
 <ul>
-  <li>Your display name and email address provided by your authentication provider (Google).</li>
+  <li>Your display name (including any custom display name you save in Settings, stored in <code>users/{uid}.name</code>) and email address provided by your authentication provider (Google).</li>
   <li>A secure, pseudonymous user identifier (UID).</li>
   <li>Your custom routine list, favorite dhikr IDs, and daily streak progress.</li>
-  <li>Your interface preferences (selected color theme and language settings) to provide a consistent experience across all your logged-in devices.</li>
+  <li>Your interface preferences (selected color theme and language settings) and device push token/platform metadata (<code>fcmToken</code>, <code>fcmUpdatedAt</code>, <code>platform</code>) to provide reliable sync and push announcements across your signed-in devices.</li>
+  <li><strong>Read-Only Text Corrections Sync:</strong> On startup, the app may fetch public read-only supplication text corrections (<code>dua_corrections</code>) from Cloud Firestore without transmitting any personal user data.</li>
 </ul>
 
 <h3>1.4 Optional Voluntary Support Transactions &amp; Recognition</h3>
 <ul>
   <li><strong>100% Free &amp; Ad-Free Core Service:</strong> Adhkar 365 is completely free and 100% ad-free for everyone worldwide. All supplications, audio recitations, color palettes, custom routines, and prayer tools are accessible without paywalls.</li>
   <li><strong>Voluntary Maintenance Subscriptions:</strong> Users may choose optional voluntary maintenance support to assist with ongoing server costs, bug fixes, and continuous development across three flexible tiers: <strong>1 Month ($5)</strong>, <strong>6 Months Sustainer ($30)</strong>, or <strong>12 Months Sponsor ($60)</strong>.</li>
-  <li><strong>Digital Recognition (Muhsin Badge &amp; Dedication Certificate):</strong> Supporters receive a digital <strong>"Muhsin" (মুহসিন)</strong> patron badge on their user profile and access to an optional personalized digital Du'a Dedication Certificate. Any dedication name entered (e.g. parents or family name) is processed and stored locally on your device (or in your private encrypted Firestore document if you choose cloud sync); it is never shared, indexed, or sold.</li>
+  <li><strong>Digital Recognition (Muhsin Badge &amp; Dedication Certificate):</strong> Supporters receive a digital <strong>"Muhsin" (মুহসিন)</strong> supporter badge on their user profile and access to an optional personalized digital Du'a Dedication Certificate. Any dedication name entered (e.g. parents or family name) is stored <strong>locally on your device only</strong>; it is never uploaded to Cloud Firestore, shared, indexed, or sold.</li>
   <li><strong>Secure Google Play Billing:</strong> All transactions are processed exclusively and securely through <strong>Google Play Billing</strong>. We never receive, process, or store your credit card, debit card, or banking details.</li>
-  <li><strong>Developer Patronage (Not a Charitable Donation):</strong> In accordance with Google Play Payments Policy, contributions are digital software in-app purchases supporting independent app maintenance, not tax-exempt charitable donations.</li>
+  <li><strong>App Maintenance Support (Not a Charitable Donation):</strong> In accordance with Google Play Payments Policy, contributions are digital software in-app subscriptions supporting independent app maintenance, not tax-exempt charitable donations.</li>
 </ul>
 
 <h3>1.5 Offline Pre-Bundled Typography (Zero Runtime Network Requests)</h3>
@@ -158,8 +159,8 @@
     <tr>
       <td><strong>Cloud Firestore</strong></td>
       <td>Google LLC</td>
-      <td>Optional cloud backup of user custom dhikr plans, streak progress, and settings (theme and language)</td>
-      <td>Encrypted user preferences, dhikr IDs, theme/language preferences</td>
+      <td>Optional cloud backup of user custom dhikr plans, display name, streak progress, settings (theme and language), and push token; plus read-only fetch of <code>dua_corrections</code></td>
+      <td>User-scoped encrypted preferences, display name, dhikr IDs, theme/language settings, and FCM token/platform</td>
     </tr>
     <tr>
       <td><strong>Firebase Cloud Messaging (FCM)</strong></td>
@@ -259,7 +260,7 @@
 <h2>7. Audio Recitations &amp; Intellectual Property Notice</h2>
 <ul>
   <li><strong>Sacred Texts &amp; Du'as:</strong> The prophetic supplications and Qur'anic verses contained in the App are derived from authentic classical Islamic compilations (including <em>Hisn al-Muslim</em>) and constitute shared Islamic cultural and religious heritage.</li>
-  <li><strong>Audio Recitations:</strong> Audio supplications and Qur'anic verses are provided for devotional, pronunciation, and educational guidance. All audio files, supplications, custom routines, palettes, and features are completely free and open to everyone with no gated content. Voluntary support exists solely to support independent app maintenance and development and provides digital patron recognition (Muhsin profile badge and Du'a Dedication Certificate) while keeping all core religious content 100% free for everyone.</li>
+  <li><strong>Audio Recitations:</strong> Audio supplications and Qur'anic verses are provided for devotional, pronunciation, and educational guidance. Supplication audio and Qur'anic adhkar feature Hamad Al-Durayhim (via Hisnmuslim.com &amp; IslamHouse.com Waqf) and community da'wah archives; additional Qur'anic recitations are by Sheikh Maher Al-Muaiqly (King Fahd Complex Edition via IslamHouse.com), Sheikh Mahmoud Khalil Al-Husary (IslamHouse.com / EveryAyah.com), and Sheikh Ali Al-Hudhaify (VerseByVerseQuran.com). All audio files, supplications, custom routines, palettes, and features are completely free and open to everyone with no gated content. Voluntary support exists solely to support independent app maintenance and development and provides digital patron recognition (Muhsin profile badge and Du'a Dedication Certificate) while keeping all core religious content 100% free for everyone.</li>
   <li><strong>Notice to Rights Holders &amp; DMCA Takedown Policy:</strong> We respect intellectual property and creative rights. If you are a reciter, content creator, or copyright holder (or an authorized representative) and believe that any audio recording included in this application has been incorporated without proper authorization, or if you request attribution or immediate removal, please contact us at <a href="mailto:aam365support@gmail.com?subject=Audio%20Copyright%20Notice">aam365support@gmail.com</a> with the relevant details. We are committed to responding promptly and will remove or replace the specified audio file within 48 to 72 hours.</li>
   <li><strong>Typography:</strong> All typography utilized in the application (including Amiri, Space Mono, Manrope, Public Sans, and Noto Serif) is licensed under the <strong>SIL Open Font License (OFL) 1.1</strong>.</li>
 </ul>
@@ -309,8 +310,8 @@
         <td><strong>Personal Info: Name</strong></td>
         <td>Yes</td>
         <td>No</td>
-        <td>No (stored in Firebase Auth)</td>
-        <td>Optional (only if signing in with Google)</td>
+        <td>No (stored in Firebase Auth &amp; Cloud Firestore when signed in)</td>
+        <td>Optional (only if signing in with Google or setting a display name while signed in)</td>
         <td>Account management / personalization</td>
       </tr>
       <tr>
@@ -344,14 +345,13 @@
 <h2>9. Developer &amp; Business Details</h2>
 <div class="box">
   <p><strong>Legal Entity / Publisher:</strong> AAM365 SOFTWARE</p>
-  <p><strong>Proprietor &amp; Lead Developer:</strong> Abdullah Al Masum</p>
   <p><strong>D-U-N-S® Number:</strong> 732332606</p>
   <p><strong>Trade License Number:</strong> 389994837758</p>
-  <p><strong>Registered Address:</strong> Namajkhali, Horikhali (5826), Sonatala, Bogura, Rajshahi, Bangladesh</p>
+  <p><strong>Location:</strong> Bogura, Rajshahi, Bangladesh</p>
   <p><strong>Application:</strong> Adhkar 365 (Package: <code>com.adhkaar365.app</code>)</p>
   <p><strong>Country of Operation:</strong> Bangladesh</p>
   <p><strong>Support &amp; Privacy Inquiries:</strong> <a href="mailto:aam365support@gmail.com">aam365support@gmail.com</a></p>
-  <p><strong>Official Website:</strong> <a href="https://abdullahalmasum365.github.io/adhkar365-web-/" target="_blank" rel="noopener">abdullahalmasum365.github.io/adhkar365-web-</a></p>
+  <p><strong>Official Website:</strong> <a href="https://aam365software.github.io/adhkar365-web/" target="_blank" rel="noopener">aam365software.github.io/adhkar365-web</a></p>
 </div>
 
 <h2>10. Changes to This Privacy Policy</h2>
@@ -360,7 +360,7 @@
 </p>
 
 <footer>
-  <p>&copy; 2026 Abdullah Al Masum — Adhkar 365. All rights reserved.</p>
+  <p>&copy; 2026 AAM365 SOFTWARE — Adhkar 365. All rights reserved.</p>
   <p>
     <a href="privacy-policy.html">Privacy Policy</a> &bull; 
     <a href="terms-of-service.html">Terms of Service</a> &bull; 
